@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ロボット工房リーグ</title>
+<meta name="description" content="日本語のロボットづくりと試合の戦略ゲーム。小さな町工場で車輪、履帯、四脚、ハンマー、はね上げ、つかみ腕などの部品を作り、重さの上限の中で組み合わせてロボットを設計する。次の相手を偵察し、作戦を決め、特訓で動き方を学習させ、町内から世界リーグまで勝ち上がる。試合は重さと摩擦を計算した物理で決まり、氷の舞台や回る舞台もある。中継カメラともう一度の再生、AIに任せて眺めるモード、約1分の振り返り映像つき。Japanese robot building workshop, robot combat league, machine learning training, physics battle, auto watch mode, Three.js 3D browser game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="title">
+<canvas id="view" aria-label="3Dの工房と試合会場"></canvas>
+<header id="hud">
+  <div class="m big"><small>資金</small><b id="h-gold">0</b><em id="h-tax"></em></div>
+  <div class="m rk"><small id="h-div"></small><b id="h-rank"></b></div>
+  <div class="m day"><small id="h-next"></small><b id="h-opp"></b><span class="bar"><i id="h-bar"></i></span></div>
+  <div id="speed" role="group" aria-label="時間の速さ"><button data-a="speed" data-v="0" aria-label="一時停止">止</button><button data-a="speed" data-v="1">1倍</button><button data-a="speed" data-v="2">2倍</button><button data-a="speed" data-v="4">4倍</button></div>
+  <button data-a="menu" class="ic" aria-label="設定"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div id="match" aria-live="off"><div class="s"><small></small><b></b><div class="hp"><i></i></div></div><div class="mid"><span></span><small></small></div><div class="s r"><small></small><b></b><div class="hp"><i></i></div></div></div>
+<div id="com" aria-live="polite"></div>
+<div id="swap"></div>
+<div id="say" aria-live="polite"><span class="hat"></span><div><b></b><p></p></div></div>
+<button id="goal" data-a="goal"></button>
+<aside id="sheet" aria-label="メニュー"></aside>
+<nav id="nav" aria-label="メニュー">
+  <button data-a="open" data-v="design"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3"/></svg>設計</button>
+  <button data-a="open" data-v="parts"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>部品</button>
+  <button data-a="open" data-v="rooms"><svg viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11M8 21v-7h8v7"/></svg>設備</button>
+  <button data-a="open" data-v="league"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 2 5 4 5M17 6h4c0 3-2 5-4 5M12 14v4M8 21h8"/></svg>リーグ</button>
+  <button data-a="auto" id="b-auto" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 9h14v9H5zM12 5v4M9 13v1.500M15 13v1.500M2 12v3M22 12v3"/></svg>監督AI</button>
+  <button data-a="watch" class="hot"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 11l7-4v10l-7-4"/></svg>眺める</button>
+</nav>
+<section id="watch" aria-label="観賞モード">
+  <div id="cap"><small></small><b></b><p></p></div>
+  <div id="wbar"><button data-a="exit">操作に戻る</button><button data-a="next">次の場面</button><button data-a="wspeed" id="wspeed">1倍</button><button data-a="sound" class="snd">音</button></div>
+</section>
+<div id="toasts" aria-live="polite"></div>
+<div id="card" aria-live="polite"></div>
+<div id="modal"></div>
+<div id="recm">録画中。約1分、この画面を開いたままにしてください</div>
+<div id="fade"></div>
+<section id="title">
+  <div class="tt"><h1>ロボット工房<br>リーグ</h1><p>町工場で部品を作り、組み上げ、学ばせる。<br>小さな一台で、世界一をめざす</p>
+  <div class="tb" id="tb"></div></div>
+</section>
+<section id="nogl" hidden>
+  <div><h1>ロボット工房リーグ</h1><p><b>このブラウザでは、3Dの工房を表示できません。</b></p><p>このゲームは、ブラウザの3D表示機能（WebGL 2）を使います。次の方法をお試しください。</p>
+  <ul><li>最新の Chrome、Edge、Safari、Firefox で開く</li><li>ブラウザの設定で「ハードウェア アクセラレーション」を有効にする</li><li>アプリの中の画面で開いているときは、いつものブラウザで開き直す</li></ul>
+  <p>町工場でロボットを作り、世界リーグをめざすゲームです。</p></div>
+</section>
+<script type="module">
+// 3D表示が使えるか確かめてから始める。使えないときは案内を出す
+const c = document.createElement('canvas').getContext('webgl2'), no = e => { if (e) console.error(e); document.getElementById('nogl').hidden = false; document.body.className = 'nogl'; };
+if (c) { c.getExtension('WEBGL_lose_context')?.loseContext(); import('./js/main.js').catch(no); } else no();
+</script>
+</body>
+</html>
