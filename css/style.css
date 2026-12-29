@@ -99,3 +99,5 @@ h1{font:800 clamp(46px,9vw,112px)/1 "M PLUS Rounded 1c","Hiragino Maru Gothic Pr
 @media(max-width:760px){.day{display:block!important;min-width:0;flex:1 1 40%!important}.day b{font-size:14px}#match{top:calc(env(safe-area-inset-top) + 142px);padding:7px 12px;gap:8px}#match b{font-size:14px}#match .mid{font-size:20px}#com{font-size:14px;padding:7px 16px}.match #hud .day{display:none!important}.m.big{flex:1 1 30%!important}.rk{flex:1 1 26%!important}.watching #match{top:calc(env(safe-area-inset-top) + 66px)}.watching #com{top:calc(env(safe-area-inset-top) + 140px)}.pr b{font-size:24px}}
 .match #toasts{top:calc(env(safe-area-inset-top) + 232px)}
 @media(max-width:560px){.rk b{font-size:14px!important}.m{padding-left:9px!important;padding-right:7px!important}}
+.fm{width:112px;height:112px;flex:none}.fmr{position:static!important}.tips{margin:0 0 10px;padding:0;list-style:none;font-size:14px;line-height:1.6}.tips li{padding:6px 12px;margin-bottom:5px;border-radius:12px;background:#fdeccb}
+.fm *{stroke:none}.fm circle:first-child{stroke:var(--ink)!important}.ds{margin:5px 6px 0;font-size:13px}
