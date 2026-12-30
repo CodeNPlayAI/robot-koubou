@@ -19,7 +19,7 @@
   <div id="speed" role="group" aria-label="時間の速さ"><button data-a="speed" data-v="0" aria-label="一時停止">止</button><button data-a="speed" data-v="1">1倍</button><button data-a="speed" data-v="2">2倍</button><button data-a="speed" data-v="4">4倍</button></div>
   <button data-a="menu" class="ic" aria-label="設定"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
-<div id="match" aria-live="off"><div class="s"><small></small><b></b><div class="hp"><i></i></div><div class="en" title="電池"><i></i></div></div><div class="mid"><span></span><small></small></div><div class="s r"><small></small><b></b><div class="hp"><i></i></div><div class="en" title="電池"><i></i></div></div></div>
+<div id="match" aria-live="off"><div class="s"><small></small><b></b><div class="hp"><i></i></div><div class="en" title="電池"><i></i></div><em class="mv"></em></div><div class="mid"><span></span><small></small><div class="tug" title="押し合い"><i></i></div></div><div class="s r"><small></small><b></b><div class="hp"><i></i></div><div class="en" title="電池"><i></i></div><em class="mv"></em></div></div>
 <div id="com" aria-live="polite"></div>
 <div id="swap"></div>
 <div id="say" aria-live="polite"><span class="hat"></span><div><b></b><p></p></div></div>
@@ -27,8 +27,8 @@
 <aside id="sheet" aria-label="メニュー"></aside>
 <nav id="nav" aria-label="メニュー">
   <button data-a="open" data-v="design"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3"/></svg>設計</button>
-  <button data-a="open" data-v="parts"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>部品</button>
-  <button data-a="open" data-v="rooms"><svg viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11M8 21v-7h8v7"/></svg>設備</button>
+  <button data-a="open" data-v="shop"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>工房</button>
+  <button data-a="open" data-v="drill"><svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg>特訓</button>
   <button data-a="open" data-v="league"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 2 5 4 5M17 6h4c0 3-2 5-4 5M12 14v4M8 21h8"/></svg>リーグ</button>
   <button data-a="auto" id="b-auto" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 9h14v9H5zM12 5v4M9 13v1.500M15 13v1.500M2 12v3M22 12v3"/></svg>監督AI</button>
   <button data-a="watch" class="hot"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 11l7-4v10l-7-4"/></svg>眺める</button>

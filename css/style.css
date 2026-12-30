@@ -45,7 +45,7 @@ input[type=text]{font:700 16px "M PLUS Rounded 1c",sans-serif;color:var(--ink);w
 .card.no{opacity:.62}.card.no .c{color:var(--red)}.card.t{grid-template-columns:1fr auto;padding:12px 14px}.card.done{background:#d9efe4}.card.lock{opacity:.5}
 .it{display:inline-flex;align-items:center;gap:2px;font-size:13px;white-space:nowrap;margin-right:7px}.card span.it{display:inline-flex;font-size:13px}.it img,.card .it img{width:22px;height:22px}
 .big1{display:flex;gap:12px;align-items:center;margin-bottom:10px}.big1>img{flex:none;width:92px;height:92px;background:var(--soft);border-radius:18px}
-.st{display:inline-block;padding:2px 11px;border-radius:99px;color:#fff;background:var(--teal);font-size:13px}.st.wait{background:#7d8f92}.st.full{background:#a8693a}.st.low{background:var(--red)}
+.stg{display:inline-block;padding:2px 11px;border-radius:99px;color:#fff;background:var(--teal);font-size:13px}.st.wait{background:#7d8f92}.st.full{background:#a8693a}.st.low{background:var(--red)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 4px;border-bottom:2px solid var(--line);font-size:14px}.row b{font-variant-numeric:tabular-nums;font-weight:700}
 .btn{min-height:48px;border-radius:14px;padding:8px 18px;font-weight:700;background:var(--teal);color:#fff;box-shadow:0 3px 0 rgba(29,53,64,.28)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(29,53,64,.28)}
 .btn.r{background:var(--red)}.btn.g{background:var(--soft);color:var(--ink);box-shadow:none}.btn[disabled]{opacity:.45}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.btns .w{grid-column:1/-1}
@@ -101,3 +101,16 @@ h1{font:800 clamp(46px,9vw,112px)/1 "M PLUS Rounded 1c","Hiragino Maru Gothic Pr
 @media(max-width:560px){.rk b{font-size:14px!important}.m{padding-left:9px!important;padding-right:7px!important}}
 .fm{width:112px;height:112px;flex:none}.fmr{position:static!important}.tips{margin:0 0 10px;padding:0;list-style:none;font-size:14px;line-height:1.6}.tips li{padding:6px 12px;margin-bottom:5px;border-radius:12px;background:#fdeccb}
 .fm *{stroke:none}.fm circle:first-child{stroke:var(--ink)!important}.ds{margin:5px 6px 0;font-size:13px}
+
+.fl{font-style:normal;padding:1px 6px;border-radius:9px;margin-right:3px;opacity:.55}.fl.on{background:var(--red);color:#fff;opacity:1}
+.kind{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:center;font-size:13px;background:var(--soft);border-radius:16px;padding:11px 14px;margin-bottom:12px}.kind b,.kind p{grid-column:1/-1;margin:0}.kind b{font-size:16px}.kind .meter{margin:0;height:9px}
+.stg{background:none;border-radius:0;display:flex;gap:4px;list-style:none;margin:0 0 6px;padding:0;font-size:13px}.stg span{display:block;color:var(--ink);flex:1;text-align:center;padding:6px 2px;border-radius:10px;background:var(--soft);line-height:1.25}.stg .n0{background:#cfe5dc}.stg .n1{background:var(--red);color:#fff}
+.pa{display:flex;align-items:center;justify-content:center;gap:18px;background:#dcebe6;border-radius:16px;padding:10px;margin:10px 0}.pa b{display:block;font-size:32px;font-weight:800;line-height:1.1}.pa small{font-size:13px}.pa i{font-style:normal;font-size:26px}
+.hab{display:grid;grid-template-columns:auto 1fr auto;gap:4px 9px;align-items:center;font-size:13px}.hab .meter{margin:0;height:9px}.hab b{font-variant-numeric:tabular-nums}
+.tips small{display:block;font-size:13px;opacity:.8}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp figure{margin:0}.cmp canvas{width:100%;border-radius:14px;display:block}.cmp figcaption{text-align:center;font-size:13px}
+.pol h4{margin:10px 4px 4px;font-size:13px}.pg{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;font-size:13px}.pg i{font-style:normal;align-self:center;text-align:center;font-size:13px;line-height:1.2}.pg b{border-radius:10px;padding:8px 2px;text-align:center;line-height:1.2;font-size:13px}.pg .w{color:#fff}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;min-height:44px;border-radius:13px;background:var(--soft);font-size:15px}.tabs .on{background:var(--ink);color:#fff}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ex label{font-size:13px}.ex select{display:block;width:100%;min-height:44px;margin-top:3px;border-radius:12px;border:2px solid var(--line);background:#fff;font:700 16px "M PLUS Rounded 1c",sans-serif;color:var(--ink);padding:0 8px}
+#match .mv{display:inline-block;font-style:normal;font-size:13px;margin-top:5px;padding:1px 10px;border-radius:9px;min-height:19px;line-height:19px}#match .mv:empty{visibility:hidden}.tug{height:7px;width:76px;margin:5px auto 0;border-radius:7px;background:#5aa7e0;overflow:hidden;visibility:hidden}.tug.on{visibility:visible}.tug i{display:block;height:100%;background:#ff7a5c}
+.watching #com{top:calc(env(safe-area-inset-top) + 126px)}@media(max-width:760px){.watching #com{top:calc(env(safe-area-inset-top) + 166px)}.match #toasts{top:calc(env(safe-area-inset-top) + 262px)}}
+@media(max-width:560px){.fl:not(.on){display:none}.day b{font-size:13px!important}}
