@@ -16,6 +16,6 @@ export class Manager {
     if (s.lk) { const T = s.train, k = s.wt / DRL; this.talk(k < .28 ? '八つの動きを、一つずつ試しています' : k < .8 ? '場面ごとに、動きを選び分ける特訓です' : '試合前の仕上げです', `${s.opp.bot}を想定した模擬試合 ${T.g}番目${T.h.length ? `。勝率 ${Math.round(T.r * 100)}%` : ''}`); return; }
     if (s.d && !s.asm) { const A = s.adv, left = DES - s.wt; if (!A && s.wt > 4) { s.consult(); this.talk(`${s.opp.bot}に勝てる設計を試算しています`, '手持ちの部品の組み合わせを、模擬試合で比べます'); return; }
       if (A && !A.run && !A.used) { A.used = 1; const b = A.L[0], c = A.L.find(x => Object.keys(SLOT).every(k => x.d[k][0] === s.d[k][0] && x.d[k][1] === s.d[k][1])); if (b && (!c || b.w / b.n > c.w / c.n + .12 || s.can(s.d)) && s.fit(b.d)) { this.talk(`${PART[b.d.front[0]].n}、車高は${PART[b.d.ride[0]].n}で組みます`, `特訓前の勝率は${Math.round(b.w / b.n * 100)}%。ここから動きを磨きます`); return; } }
-      if (left <= 0 && A && !A.run) { const m = kg(s.d) / s.D.kg, p = m > .9 ? (s.d.motor[0] === 'torque' ? 'press' : 'wait') : m > .75 ? 'rush' : 'flank'; if (p !== s.plan && Math.random() < .7) s.setPlan(p); this.talk('この機体で出場します', `ここからは、${s.bot}${s.gen}号の動きを磨きます`); s.lock(); return; } if (A?.used) this.talk('部品づくりを進めています', '時間になったら、出場機体を確定します'); }
+      if (left <= 0 && A && !A.run) { const m = kg(s.d) / s.D.kg, p = m > .85 ? (s.d.motor[0] === 'torque' ? 'press' : 'wait') : s.d.leg[0] === 'omni' ? 'flank' : s.D.floor === 'ice' ? 'press' : 'rush'; if (p !== s.plan && Math.random() < .7) s.setPlan(p); this.talk('この機体で出場します', `ここからは、${s.bot}${s.gen}号の動きを磨きます`); s.lock(); return; } if (A?.used) this.talk('部品づくりを進めています', '時間になったら、出場機体を確定します'); }
   }
 }
